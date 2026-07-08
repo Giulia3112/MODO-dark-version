@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODO — Your company has a mode. MODO reveals it.</title>
+  <meta name="description" content="MODO is an AI platform that reveals how your company thinks, operates, and distributes attention. See your blind spots. Find your next focus." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================= NAV ======================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" aria-label="MODO home">
+        <svg viewBox="0 0 470 120" fill="none" class="logo-svg" aria-hidden="true">
+          <g transform="translate(8,10)">
+            <path fill="currentColor" d="M0 100 L0 0 L26 0 L45 40 L64 0 L90 0 L90 100 L66 100 L66 44 L52 72 L38 72 L24 44 L24 100 Z"/>
+            <circle cx="158" cy="50" r="37" stroke="currentColor" stroke-width="26"/>
+            <path fill="currentColor" fill-rule="evenodd" d="M226 0 L266 0 C293.6 0 316 22.4 316 50 C316 77.6 293.6 100 266 100 L226 100 Z M252 26 L264 26 C277.3 26 288 36.7 288 50 C288 63.3 277.3 74 264 74 L252 74 Z"/>
+            <g>
+              <circle cx="386" cy="50" r="48" stroke="currentColor" stroke-width="4" opacity="0.55"/>
+              <circle cx="386" cy="50" r="33" stroke="currentColor" stroke-width="14"/>
+              <circle cx="386" cy="50" r="12" fill="#FFD400"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#origin">Why</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Platform</a>
+        <a href="#interface">Interface</a>
+        <a href="#different">Difference</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#final" class="btn btn-ghost btn-sm">See how it works</a>
+        <a href="#final" class="btn btn-primary btn-sm">Discover your MODO</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="hero">
+    <canvas id="attention-field" aria-hidden="true"></canvas>
+    <div class="hero-lens" aria-hidden="true"></div>
+    <div class="hero-noise" aria-hidden="true"></div>
+
+    <div class="hero-watermark" aria-hidden="true">MODO</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <span class="pulse-dot"></span>
+        ATTENTION INTELLIGENCE FOR COMPANIES
+      </div>
+      <h1 class="hero-title reveal">
+        Your company has a&nbsp;mode.<br />
+        <span class="accent">MODO</span> reveals it.
+      </h1>
+      <p class="hero-sub reveal">
+        We can’t pay attention to everything all the time. MODO analyzes meetings,
+        decisions, internal demands, and external economic signals to show how your
+        company operates — and where it should focus next.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#final" class="btn btn-primary btn-lg">Discover your MODO</a>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+    </div>
+
+    <!-- floating cards -->
+    <div class="float-card fc-1 tilt" data-depth="18">
+      <div class="fc-head"><span class="fc-dot yellow"></span>Attention Map</div>
+      <div class="fc-heat">
+        <span style="--x:22%;--y:38%;--s:1.2"></span>
+        <span style="--x:58%;--y:30%;--s:0.8"></span>
+        <span style="--x:40%;--y:66%;--s:1"></span>
+        <span style="--x:76%;--y:62%;--s:0.6"></span>
+      </div>
+      <div class="fc-meta">Strategy · Ops · Clients</div>
+    </div>
+
+    <div class="float-card fc-2 tilt" data-depth="30">
+      <div class="fc-head"><span class="fc-dot blue"></span>Decision DNA</div>
+      <svg class="fc-dna" viewBox="0 0 150 56" fill="none" aria-hidden="true">
+        <path d="M6 28 H36 M36 28 C56 28 56 12 76 12 M36 28 C56 28 56 44 76 44 M76 12 H108 M76 44 C96 44 96 30 116 30" stroke="#2F7BFF" stroke-width="2" stroke-linecap="round"/>
+        <path d="M108 12 C126 12 126 8 142 8" stroke="#FF4D4D" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+        <circle cx="6" cy="28" r="4" fill="#2F7BFF"/>
+        <circle cx="76" cy="12" r="3.5" fill="#2F7BFF"/>
+        <circle cx="76" cy="44" r="3.5" fill="#2F7BFF"/>
+        <circle cx="142" cy="8" r="4" fill="#FF4D4D"/>
+        <circle cx="116" cy="30" r="3.5" fill="#FFD400"/>
+      </svg>
+      <div class="fc-meta">Alignment 72% · Drift high</div>
+    </div>
+
+    <div class="float-card fc-3 tilt" data-depth="24">
+      <div class="fc-head"><span class="fc-dot purple"></span>Blindspots</div>
+      <div class="fc-blind">
+        <span class="fc-blob"></span>
+        <span class="fc-scan"></span>
+      </div>
+      <div class="fc-meta">3 neglected sectors detected</div>
+    </div>
+
+    <div class="float-card fc-4 tilt" data-depth="36">
+      <div class="fc-head"><span class="fc-dot red"></span>Strategic Drift</div>
+      <div class="fc-drift">
+        <svg viewBox="0 0 140 40" fill="none" aria-hidden="true">
+          <path d="M4 20 H70" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 20 C92 20 100 8 136 6" stroke="#FF4D4D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 20 C92 20 104 22 136 22" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+        </svg>
+        <span class="fc-badge red">14% off strategy</span>
+      </div>
+    </div>
+
+    <div class="float-card fc-5 tilt" data-depth="14">
+      <div class="fc-head"><span class="fc-dot green"></span>Economic Signals</div>
+      <svg class="fc-signal" viewBox="0 0 150 44" fill="none" aria-hidden="true">
+        <path d="M4 34 L22 26 L38 30 L54 16 L70 22 L86 10 L102 18 L118 8 L134 14 L146 6" stroke="#37E08D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="86" cy="10" r="3.5" fill="#37E08D"/>
+      </svg>
+      <div class="fc-meta">Market · Macro · Regulation</div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ======================= ORIGIN ======================= -->
+  <section class="origin section" id="origin">
+    <div class="container origin-grid">
+      <div class="origin-text">
+        <div class="section-tag reveal">THE ORIGIN</div>
+        <h2 class="section-title reveal">We don’t see everything.<br /><span class="accent">We see what we attend to.</span></h2>
+        <p class="section-body reveal">
+          Every company operates through patterns of attention. Meetings, documents,
+          dashboards, and internal demands shape what leaders notice, discuss, and decide.
+        </p>
+        <p class="section-body reveal">
+          Those patterns are invisible — until you turn them into an observable system.
+          That is what MODO does. It doesn’t add another stream of data.
+          It shows you the shape of your organization’s attention.
+        </p>
+        <div class="origin-quote reveal">
+          <span class="oq-mark"></span>
+          Attention is the scarcest resource a company has. MODO makes it visible.
+        </div>
+      </div>
+      <div class="origin-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 520 520" fill="none" class="beam-svg">
+          <defs>
+            <radialGradient id="beamGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFD400" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#FFD400" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#FFD400" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="beamLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFD400" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#FFD400" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+          <g class="beam-signals"></g>
+          <g class="beam-lines"></g>
+          <circle cx="380" cy="260" r="120" fill="url(#beamGlow)"/>
+          <circle cx="380" cy="260" r="54" stroke="#FFD400" stroke-opacity="0.6" stroke-width="1.5" class="ring ring-a"/>
+          <circle cx="380" cy="260" r="80" stroke="#FFD400" stroke-opacity="0.3" stroke-width="1" class="ring ring-b"/>
+          <circle cx="380" cy="260" r="16" fill="#FFD400"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW IT WORKS ======================= -->
+  <section class="how section" id="how">
+    <div class="container">
+      <div class="section-tag center reveal">HOW MODO WORKS</div>
+      <h2 class="section-title center reveal">From noise to <span class="accent">focus</span>, in three moves.</h2>
+
+      <div class="steps">
+        <article class="step-card glass reveal">
+          <div class="step-num mono">01</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="4" fill="#FFD400"/>
+              <path d="M14 24a10 10 0 0 1 10-10M34 24a10 10 0 0 1-10 10" stroke="#FFD400" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 24A17 17 0 0 1 24 7M41 24a17 17 0 0 1-17 17" stroke="#FFD400" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Listen</h3>
+          <p>MODO connects to meetings, transcripts, calendars, documents, chats, CRMs, and internal workflows.</p>
+          <div class="step-chips">
+            <span>Meetings</span><span>Docs</span><span>Chats</span><span>CRM</span>
+          </div>
+        </article>
+
+        <article class="step-card glass reveal" style="--d:.12s">
+          <div class="step-num mono">02</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="12" cy="12" r="4" stroke="#2F7BFF" stroke-width="2"/>
+              <circle cx="36" cy="14" r="4" stroke="#2F7BFF" stroke-width="2"/>
+              <circle cx="24" cy="30" r="5" fill="#2F7BFF"/>
+              <circle cx="12" cy="40" r="3" stroke="#2F7BFF" stroke-width="2"/>
+              <circle cx="38" cy="38" r="3" stroke="#2F7BFF" stroke-width="2"/>
+              <path d="M15 15l6 11M33 17l-6 9M21 34l-7 4M28 33l7 3" stroke="#2F7BFF" stroke-opacity="0.6" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Model</h3>
+          <p>It reconstructs your company’s operating logic: what gets discussed, what becomes action, what gets ignored, and who shapes attention.</p>
+          <div class="step-chips">
+            <span>Discussed</span><span>Actioned</span><span>Ignored</span>
+          </div>
+        </article>
+
+        <article class="step-card glass reveal" style="--d:.24s">
+          <div class="step-num mono">03</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="17" stroke="#FFD400" stroke-opacity="0.4" stroke-width="2"/>
+              <circle cx="24" cy="24" r="10" stroke="#FFD400" stroke-width="2"/>
+              <circle cx="24" cy="24" r="3.5" fill="#FFD400"/>
+              <path d="M24 2v8M24 38v8M2 24h8M38 24h8" stroke="#FFD400" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Reveal</h3>
+          <p>It compares your internal attention with external economic, market, regulatory, and competitive signals to show where you should focus next.</p>
+          <div class="step-chips">
+            <span>Internal vs. external</span><span>Next focus</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FEATURES ======================= -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-tag center reveal">THE PLATFORM</div>
+      <h2 class="section-title center reveal">An MRI for your company’s <span class="accent">mind</span>.</h2>
+      <p class="section-body center reveal">Six instruments. One picture of how your organization actually thinks.</p>
+
+      <div class="feature-grid">
+        <article class="feature-card glass tilt reveal">
+          <div class="feat-icon y"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" fill="#FFD400"/><circle cx="17" cy="14" r="2" fill="#FFD400" opacity=".55"/><circle cx="7" cy="17" r="1.6" fill="#FFD400" opacity=".35"/><rect x="2" y="2" width="20" height="20" rx="4" stroke="#FFD400" stroke-opacity=".4" stroke-width="1.5"/></svg></div>
+          <h3>Attention Map</h3>
+          <p>See where organizational attention is actually going.</p>
+        </article>
+
+        <article class="feature-card glass tilt reveal" style="--d:.06s">
+          <div class="feat-icon b"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h5c3 0 3-5 6-5h3M8 12c3 0 3 5 6 5h3" stroke="#2F7BFF" stroke-width="1.7" stroke-linecap="round"/><circle cx="3" cy="12" r="1.8" fill="#2F7BFF"/><circle cx="20" cy="7" r="1.8" fill="#2F7BFF"/><circle cx="20" cy="17" r="1.8" fill="#2F7BFF"/></svg></div>
+          <h3>Decision DNA</h3>
+          <p>Understand how your company decides, reacts, delays, and prioritizes.</p>
+        </article>
+
+        <article class="feature-card glass tilt reveal" style="--d:.12s">
+          <div class="feat-icon p"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#A98BFF" stroke-opacity=".45" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="#A98BFF" stroke-width="1.7"/><path d="M12 12L18.5 5.5" stroke="#A98BFF" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="#A98BFF"/></svg></div>
+          <h3>Blindspot Radar</h3>
+          <p>Detect strategic variables that matter but rarely appear in your conversations.</p>
+        </article>
+
+        <article class="feature-card glass tilt reveal" style="--d:.18s">
+          <div class="feat-icon r"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h7" stroke="#FF4D4D" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12c4 0 5-6 11-7" stroke="#FF4D4D" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12c4 0 6 1 11 1" stroke="#FF4D4D" stroke-opacity=".35" stroke-width="1.7" stroke-dasharray="2.5 3" stroke-linecap="round"/></svg></div>
+          <h3>Strategic Drift</h3>
+          <p>Find when daily decisions start moving away from declared strategy.</p>
+        </article>
+
+        <article class="feature-card glass tilt reveal" style="--d:.24s">
+          <div class="feat-icon g"><svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="12" r="6.5" stroke="#37E08D" stroke-width="1.7"/><circle cx="15.5" cy="12" r="6.5" stroke="#37E08D" stroke-opacity=".5" stroke-width="1.7"/></svg></div>
+          <h3>Economic Context Twin</h3>
+          <p>Compare internal focus with external signals from the market, economy, regulation, and geography.</p>
+        </article>
+
+        <article class="feature-card glass tilt reveal" style="--d:.3s">
+          <div class="feat-icon o"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#FF9F45" stroke-opacity=".45" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 8 8" stroke="#FF9F45" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#FF9F45"/></svg></div>
+          <h3>Next Focus</h3>
+          <p>Receive evidence-based recommendations on what your company should pay attention to next.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INTERFACE PREVIEW ======================= -->
+  <section class="interface section" id="interface">
+    <div class="iface-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-tag center reveal">INTERFACE</div>
+      <h2 class="section-title center reveal">Not a BI screen.<br />A <span class="accent">scan of your organization’s attention</span>.</h2>
+
+      <!-- ==== Dashboard 1: Attention Map ==== -->
+      <div class="dash glass reveal" id="dash-map">
+        <div class="dash-bar">
+          <div class="dash-logo">MODO <em>| THE ATTENTION MAP</em></div>
+          <div class="dash-pill mono">FOCUS HEATMAP · BLINDSPOT ANALYSIS</div>
+        </div>
+        <div class="dash-tabs">
+          <span class="active">Departments</span><span>Teams</span><span>Projects</span>
+        </div>
+        <div class="map-stage">
+          <div class="map-plane">
+            <div class="map-grid"></div>
+            <div class="map-cell c-strategy"><i>STRATEGY</i></div>
+            <div class="map-cell c-operations"><i>OPERATIONS</i></div>
+            <div class="map-cell c-clients"><i>CLIENTS</i></div>
+            <div class="heat h1"></div><div class="heat h2"></div><div class="heat h3"></div>
+            <div class="heat h4"></div><div class="heat h5"></div><div class="heat h6"></div>
+            <div class="heat h7"></div>
+            <div class="cold b1"></div><div class="cold b2"></div>
+          </div>
+          <div class="map-label lab-focus">FOCUS HEATMAP</div>
+          <div class="map-label lab-blind dark">BLINDSPOTS</div>
+          <div class="map-label lab-neglect dark">NEGLECTED SECTORS</div>
+          <div class="map-axis ax-x mono">Departments</div>
+          <div class="map-axis ax-y mono">Teams</div>
+          <div class="map-axis ax-z mono">Projects</div>
+        </div>
+        <div class="dash-foot">
+          <span><i class="dot y"></i>High attention density</span>
+          <span><i class="dot dim"></i>Blindspot — near-zero attention</span>
+          <span class="mono stat">GAP SCORE <b>38 / 100</b></span>
+        </div>
+      </div>
+
+      <!-- ==== Dashboard 2: Global Influence Map ==== -->
+      <div class="dash glass reveal" id="dash-world">
+        <div class="dash-bar">
+          <div class="dash-logo">MODO <em>| THE GLOBAL INFLUENCE MAP</em></div>
+          <div class="dash-pill mono">WORLD SIGNALS · DECISION WEIGHT</div>
+        </div>
+        <div class="dash-tabs">
+          <span class="active">World influences</span><span>Regions</span><span>Signal sources</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label mono">EXTERNAL SIGNALS TRACKED</div>
+            <div class="kpi-line">
+              <span class="kpi-value">16.0K <b class="up">▲</b></span>
+              <svg viewBox="0 0 90 26" class="kpi-spark" aria-hidden="true">
+                <path d="M2 18 L12 14 L22 17 L32 10 L42 14 L52 8 L62 12 L72 6 L88 9" stroke="#FFD400" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label mono">ATTENTION ALLOCATED ABROAD (Q3)</div>
+            <div class="kpi-line">
+              <span class="kpi-value">3.1%</span>
+              <div class="kpi-meter"><i style="--v:14%"></i><span class="mono">LOW</span><span class="mono">HIGH</span></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label mono">DECISION INFLUENCE INDEX</div>
+            <div class="kpi-line">
+              <span class="kpi-value y-text">94%</span>
+              <div class="kpi-meter"><i class="y" style="--v:94%"></i><span class="mono">GLOBAL PULL ON DECISIONS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="world-stage">
+          <svg viewBox="0 0 1000 500" class="world-svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <pattern id="wdots" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="4.5" cy="4.5" r="1.5" fill="rgba(255,255,255,0.22)"/>
+              </pattern>
+              <clipPath id="land">
+                <!-- North America -->
+                <path d="M75 75 C130 52 210 55 260 75 C300 90 295 120 275 140 C258 158 268 170 260 182 C250 196 235 205 240 220 C244 232 235 242 225 238 C210 232 205 218 195 205 C180 188 150 175 115 160 C80 145 55 120 60 98 C63 86 68 80 75 75 Z"/>
+                <!-- Greenland -->
+                <path d="M355 45 C375 38 395 45 398 60 C400 75 388 88 370 90 C352 92 340 80 342 63 C344 53 348 48 355 45 Z"/>
+                <!-- South America -->
+                <path d="M285 245 C320 235 380 250 400 275 C415 295 400 320 380 335 C360 350 345 370 335 395 C328 415 320 430 310 428 C300 426 302 405 305 385 C308 362 295 340 285 318 C275 296 268 262 285 245 Z"/>
+                <!-- Europe -->
+                <path d="M480 135 C470 120 485 100 505 95 C520 68 545 60 560 72 C585 70 620 85 615 105 C610 122 590 130 570 135 C550 142 530 150 515 155 C498 160 486 150 480 135 Z"/>
+                <!-- Africa -->
+                <path d="M470 160 C495 148 550 150 585 165 C615 178 640 205 630 230 C620 252 600 255 585 270 C575 295 575 325 565 345 C555 363 540 360 532 342 C524 322 528 300 520 278 C510 255 480 240 465 215 C452 192 455 172 470 160 Z"/>
+                <ellipse cx="627" cy="310" rx="9" ry="20"/>
+                <!-- Asia -->
+                <path d="M575 120 C600 75 680 55 770 60 C850 64 910 78 935 98 C950 112 935 130 905 138 C870 148 840 150 810 160 C780 170 750 175 720 178 C690 181 650 180 620 170 C598 162 585 140 575 120 Z"/>
+                <!-- India -->
+                <path d="M695 185 C715 178 738 183 740 200 C742 215 728 235 718 248 C710 258 700 254 697 242 C692 225 688 198 695 185 Z"/>
+                <!-- Arabia -->
+                <path d="M615 175 C630 168 650 172 655 185 C658 198 645 212 630 218 C618 222 608 212 608 198 Z"/>
+                <!-- SE Asia + Indonesia -->
+                <ellipse cx="778" cy="212" rx="24" ry="15"/>
+                <ellipse cx="800" cy="258" rx="26" ry="8"/>
+                <ellipse cx="855" cy="265" rx="16" ry="7"/>
+                <!-- Japan -->
+                <ellipse cx="905" cy="150" rx="8" ry="19" transform="rotate(18 905 150)"/>
+                <!-- Australia -->
+                <path d="M825 305 C840 290 875 288 895 300 C912 312 910 335 895 347 C878 358 848 358 833 345 C820 333 815 318 825 305 Z"/>
+                <ellipse cx="938" cy="382" rx="7" ry="14" transform="rotate(24 938 382)"/>
+              </clipPath>
+              <radialGradient id="hotOrange" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFD400" stop-opacity="0.95"/>
+                <stop offset="40%" stop-color="#FF7A2F" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#FF7A2F" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="hotBlue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9FD0FF" stop-opacity="0.85"/>
+                <stop offset="45%" stop-color="#2F7BFF" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#2F7BFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- dotted landmass -->
+            <rect width="1000" height="500" fill="url(#wdots)" clip-path="url(#land)"/>
+
+            <!-- heat blobs, clipped to land -->
+            <g clip-path="url(#land)" style="filter: blur(6px);">
+              <circle class="wblob" cx="248" cy="150" r="58" fill="url(#hotOrange)"/>
+              <circle class="wblob d1" cx="200" cy="115" r="38" fill="url(#hotOrange)"/>
+              <circle class="wblob d2" cx="545" cy="112" r="48" fill="url(#hotOrange)"/>
+              <circle class="wblob d3" cx="368" cy="300" r="46" fill="url(#hotOrange)"/>
+              <circle class="wblob d4" cx="805" cy="145" r="52" fill="url(#hotOrange)"/>
+              <circle class="wblob d2" cx="510" cy="222" r="40" fill="url(#hotBlue)"/>
+              <circle class="wblob d1" cx="716" cy="215" r="40" fill="url(#hotBlue)"/>
+              <circle class="wblob d4" cx="802" cy="255" r="34" fill="url(#hotBlue)"/>
+              <circle class="wblob d3" cx="558" cy="330" r="34" fill="url(#hotBlue)"/>
+              <circle class="wblob" cx="870" cy="325" r="30" fill="url(#hotBlue)"/>
+            </g>
+
+            <!-- influence markers -->
+            <g class="wmarks" font-family="'IBM Plex Mono', monospace" font-size="12.5" letter-spacing="1">
+              <circle cx="248" cy="150" r="4.5" fill="#FFD400"/>
+              <circle cx="248" cy="150" r="9" stroke="#FFD400" stroke-opacity=".5" fill="none" class="wring"/>
+              <path d="M248 150 L292 96 H408" stroke="rgba(255,212,0,.4)" stroke-width="1" fill="none"/>
+              <rect x="292" y="82" width="150" height="24" rx="6" fill="rgba(10,10,14,.85)" stroke="rgba(255,212,0,.35)"/>
+              <text x="302" y="98" fill="#FFD400">US RATES · 32%</text>
+
+              <circle cx="545" cy="112" r="4.5" fill="#FFD400"/>
+              <circle cx="545" cy="112" r="9" stroke="#FFD400" stroke-opacity=".5" fill="none" class="wring d2"/>
+              <path d="M545 112 L582 52 H726" stroke="rgba(255,212,0,.4)" stroke-width="1" fill="none"/>
+              <rect x="582" y="38" width="192" height="24" rx="6" fill="rgba(10,10,14,.85)" stroke="rgba(255,212,0,.35)"/>
+              <text x="592" y="54" fill="#FFD400">EU REGULATION · 24%</text>
+
+              <circle cx="805" cy="145" r="4.5" fill="#FFD400"/>
+              <circle cx="805" cy="145" r="9" stroke="#FFD400" stroke-opacity=".5" fill="none" class="wring d3"/>
+              <path d="M805 145 L845 195 H960" stroke="rgba(255,212,0,.4)" stroke-width="1" fill="none"/>
+              <rect x="820" y="198" width="172" height="24" rx="6" fill="rgba(10,10,14,.85)" stroke="rgba(255,212,0,.35)"/>
+              <text x="830" y="214" fill="#FFD400">APAC SUPPLY · 18%</text>
+
+              <circle cx="716" cy="215" r="4" fill="#6EA5FF"/>
+              <path d="M716 215 L688 300 H540" stroke="rgba(110,165,255,.35)" stroke-width="1" fill="none"/>
+              <rect x="540" y="288" width="216" height="24" rx="6" fill="rgba(10,10,14,.85)" stroke="rgba(110,165,255,.3)"/>
+              <text x="550" y="304" fill="#6EA5FF">INDIA DEMAND · WATCHING</text>
+            </g>
+          </svg>
+
+          <div class="world-caption mono">ORGANIZATIONAL FOCUS TRENDS — WHERE THE WORLD PULLS YOUR DECISIONS</div>
+        </div>
+
+        <div class="dash-foot">
+          <span><i class="dot o"></i>High influence on current decisions</span>
+          <span><i class="dot b"></i>Emerging signal — under-attended</span>
+          <div class="world-scale" aria-hidden="true">
+            <i></i>
+            <div class="ws-bar"></div>
+            <i class="hot"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==== Dashboard 3: Decision DNA ==== -->
+      <div class="dash glass reveal" id="dash-dna">
+        <div class="dash-bar">
+          <div class="dash-logo">MODO <em>| DECISION DNA</em></div>
+          <div class="dash-pill mono right">
+            ALIGNMENT SCORE: <b class="y-text">72%</b> · DEVIATION ALERT: <b class="r-text">HIGH</b>
+          </div>
+        </div>
+        <div class="dash-tabs">
+          <span class="active">Decision flow</span><span>Goal Consistency</span>
+        </div>
+        <div class="dna-stage">
+          <div class="dna-timeline mono"><span>&lsaquo; Size</span><b>Q2 2024</b><span>Time &rsaquo;</span></div>
+          <svg viewBox="0 0 760 320" fill="none" class="dna-svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- trunk -->
+            <path class="dna-line" d="M60 160 H170" stroke="#2F7BFF" stroke-width="2.5"/>
+            <!-- level 1 branches -->
+            <path class="dna-line" d="M170 160 C230 160 230 70 290 70" stroke="#2F7BFF" stroke-width="2"/>
+            <path class="dna-line" d="M170 160 C230 160 230 130 290 130" stroke="#2F7BFF" stroke-width="2"/>
+            <path class="dna-line" d="M170 160 C230 160 230 195 290 195" stroke="#2F7BFF" stroke-width="2"/>
+            <path class="dna-line" d="M170 160 C230 160 230 258 290 258" stroke="#2F7BFF" stroke-width="2"/>
+            <!-- level 2 -->
+            <path class="dna-line" d="M290 130 C350 130 350 108 410 108" stroke="#2F7BFF" stroke-width="2"/>
+            <path class="dna-line" d="M290 195 C350 195 350 232 410 232" stroke="#2F7BFF" stroke-width="2"/>
+            <path class="dna-line" d="M290 258 C350 258 350 288 410 288" stroke="#2F7BFF" stroke-opacity=".5" stroke-width="1.5"/>
+            <!-- drift path (red) -->
+            <path class="dna-line drift" d="M290 130 C360 130 380 60 470 55 C540 52 570 60 640 62" stroke="#FF4D4D" stroke-width="2.5" filter="url(#softGlow)"/>
+            <path class="dna-line" d="M410 232 C480 232 490 205 560 200 C600 197 620 210 660 214" stroke="#FF4D4D" stroke-opacity=".8" stroke-width="2"/>
+            <!-- intended path (ghost) -->
+            <path d="M290 130 C400 130 520 140 700 148" stroke="#FFD400" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <!-- nodes -->
+            <circle cx="60" cy="160" r="9" fill="#2F7BFF" filter="url(#softGlow)"/>
+            <circle cx="60" cy="160" r="15" stroke="#2F7BFF" stroke-opacity=".4" stroke-width="1.5"/>
+            <rect x="164" y="152" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-width="1.5"/>
+            <rect x="282" y="62"  width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-width="1.5"/>
+            <rect x="282" y="122" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-width="1.5"/>
+            <rect x="282" y="187" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-width="1.5"/>
+            <rect x="282" y="250" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-opacity=".6" stroke-width="1.5"/>
+            <rect x="402" y="100" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-width="1.5"/>
+            <rect x="402" y="224" width="16" height="16" rx="4" fill="#0E1524" stroke="#FF4D4D" stroke-width="1.5"/>
+            <rect x="402" y="280" width="16" height="16" rx="4" fill="#0E1524" stroke="#2F7BFF" stroke-opacity=".5" stroke-width="1.5"/>
+            <circle cx="640" cy="62" r="8" fill="#FF4D4D" filter="url(#softGlow)"/>
+            <circle cx="640" cy="62" r="14" stroke="#FF4D4D" stroke-opacity=".45" stroke-width="1.5" class="ring-pulse"/>
+            <circle cx="660" cy="214" r="6" fill="#FF4D4D" fill-opacity=".8"/>
+            <!-- labels -->
+            <g class="dna-labels" font-family="'IBM Plex Mono', monospace" font-size="11" fill="rgba(255,255,255,.55)">
+              <text x="46" y="190" fill="#7FB0FF">Strategy</text>
+              <text x="150" y="186">Decision</text>
+              <text x="278" y="54">Meetings</text>
+              <text x="278" y="114">Meetings</text>
+              <text x="278" y="179">Actions</text>
+              <text x="278" y="242" opacity=".7">Actions</text>
+              <text x="398" y="92">Actions</text>
+              <text x="398" y="216">Document</text>
+              <text x="398" y="272" opacity=".7">Document</text>
+              <text x="600" y="94" fill="#FF7A7A">Action</text>
+              <text x="622" y="240" fill="#FF7A7A" opacity=".8">Team</text>
+            </g>
+            <!-- drift flag -->
+            <g>
+              <rect x="500" y="18" width="176" height="26" rx="6" fill="#2A0D0F" stroke="#FF4D4D" stroke-opacity=".7"/>
+              <text x="514" y="35" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#FF6B6B" font-weight="600">STRATEGIC DRIFT (14%)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="dash-foot">
+          <span><i class="dash-line b"></i>Decision Trace — how strategy becomes action</span>
+          <span><i class="dash-line yd"></i>Goal Consistency — declared strategy path</span>
+          <span><i class="dash-line r"></i>Drift — where decisions left the plan</span>
+        </div>
+      </div>
+
+      <!-- ==== Dashboard 4: The Reveal ==== -->
+      <div class="dash glass reveal" id="dash-reveal">
+        <div class="dash-bar">
+          <div class="dash-logo">MODO <em>| THE REVEAL: ALIGNMENT &amp; SIGNALS</em></div>
+          <div class="dash-pill mono">INTERNAL vs EXTERNAL</div>
+        </div>
+        <div class="reveal-grid">
+          <div class="panel">
+            <div class="panel-title y-text">INTERNAL FOCUS</div>
+            <div class="panel-sub">MODO Attention Data</div>
+            <div class="bars" id="bars-internal">
+              <div class="bar" style="--h:52%"></div>
+              <div class="bar" style="--h:34%"></div>
+              <div class="bar" style="--h:64%"></div>
+              <div class="bar" style="--h:48%"></div>
+              <div class="bar" style="--h:88%"></div>
+              <div class="bar" style="--h:42%"></div>
+              <div class="bar" style="--h:70%"></div>
+              <div class="bar" style="--h:38%"></div>
+            </div>
+            <div class="axis mono"><span>Meetings</span><span>Volume</span><span>Sense</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title b-text">EXTERNAL ECONOMIC SIGNALS</div>
+            <div class="panel-sub">Market Trends, Competitors, Macro data</div>
+            <svg viewBox="0 0 300 120" class="area-svg" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2F7BFF" stop-opacity=".55"/>
+                  <stop offset="100%" stop-color="#2F7BFF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 96 L25 78 L50 88 L75 52 L100 66 L125 34 L150 58 L175 26 L200 48 L225 20 L250 44 L275 30 L300 38 L300 120 L0 120 Z" fill="url(#areaFill)"/>
+              <path d="M0 96 L25 78 L50 88 L75 52 L100 66 L125 34 L150 58 L175 26 L200 48 L225 20 L250 44 L275 30 L300 38" stroke="#2F7BFF" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            </svg>
+            <div class="axis mono"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+          </div>
+          <div class="panel wide">
+            <div class="cmp-heads">
+              <div class="panel-title">INTERNAL PRIORITIES</div>
+              <div class="panel-title">EXTERNAL SHIFTS</div>
+            </div>
+            <div class="cmp-stage">
+              <svg class="cmp-link" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M105 28 C 250 28 300 55 385 55 L385 150 L105 150 Z" fill="#B3202A" fill-opacity=".35"/>
+                <path d="M225 42 C 330 42 400 96 505 96 L505 150 L225 150 Z" fill="#B3202A" fill-opacity=".28"/>
+                <path d="M105 28 C 250 28 300 55 385 55" stroke="#FF4D4D" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+                <path d="M225 42 C 330 42 400 96 505 96" stroke="#FF4D4D" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+              </svg>
+              <div class="cmp-bars">
+                <div class="cmp-col"><div class="cmp-bar y" style="--h:86%"></div><span>R&amp;D</span></div>
+                <div class="cmp-col"><div class="cmp-bar y" style="--h:76%"></div><span>Sales</span></div>
+                <div class="cmp-gap"></div>
+                <div class="cmp-col"><div class="cmp-bar b" style="--h:96%"></div><span>Tech</span></div>
+                <div class="cmp-col"><div class="cmp-bar b" style="--h:46%"></div><span>Regulations</span></div>
+              </div>
+            </div>
+            <button class="rethink-btn" type="button">RETHINK DECISION PATH</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- module chips -->
+      <div class="module-strip reveal">
+        <span class="module glass"><i class="dot y"></i>Attention Gap Score</span>
+        <span class="module glass"><i class="dot b"></i>Current Focus vs. External Reality</span>
+        <span class="module glass"><i class="dot g"></i>Meeting Attention Fingerprint</span>
+        <span class="module glass"><i class="dot p"></i>Decision DNA</span>
+        <span class="module glass"><i class="dot o"></i>Neglected Variables</span>
+        <span class="module glass"><i class="dot r"></i>Recommended Next Focus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= DIFFERENTIATION ======================= -->
+  <section class="different section" id="different">
+    <div class="container narrow">
+      <div class="section-tag center reveal">THE DIFFERENCE</div>
+      <h2 class="section-title center xl reveal">Not another dashboard.</h2>
+      <p class="section-body center reveal">
+        Dashboards show what happened. MODO shows how your company
+        <em>thinks</em> about what happened.
+      </p>
+
+      <div class="vs-list">
+        <div class="vs-row glass reveal">
+          <div class="vs-them"><span class="vs-label mono">BI</span>shows data.</div>
+          <div class="vs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="vs-us"><span class="vs-label modo">MODO</span>shows attention.</div>
+        </div>
+        <div class="vs-row glass reveal" style="--d:.1s">
+          <div class="vs-them"><span class="vs-label mono">FORECASTING</span>predicts indicators.</div>
+          <div class="vs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="vs-us"><span class="vs-label modo">MODO</span>reveals what you are ignoring.</div>
+        </div>
+        <div class="vs-row glass reveal" style="--d:.2s">
+          <div class="vs-them"><span class="vs-label mono">COPILOTS</span>answer questions.</div>
+          <div class="vs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#FFD400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="vs-us"><span class="vs-label modo">MODO</span>questions your assumptions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL CTA ======================= -->
+  <section class="final section" id="final">
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="final-ring r1" aria-hidden="true"></div>
+    <div class="final-ring r2" aria-hidden="true"></div>
+    <div class="container center-col">
+      <h2 class="final-title reveal">Unlock the way<br />your company <span class="accent glow">thinks</span>.</h2>
+      <p class="final-sub reveal">
+        Know your mode of operation. Find your blind spots.
+        Focus on what actually really matters.
+      </p>
+      <div class="final-actions reveal">
+        <a href="#" class="btn btn-primary btn-xl">Discover your MODO</a>
+      </div>
+      <div class="final-note mono reveal">ENTERPRISE-READY · PRIVATE BY DESIGN · HUMAN-CENTERED AI</div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 470 120" fill="none" class="logo-svg" aria-hidden="true">
+          <g transform="translate(8,10)">
+            <path fill="currentColor" d="M0 100 L0 0 L26 0 L45 40 L64 0 L90 0 L90 100 L66 100 L66 44 L52 72 L38 72 L24 44 L24 100 Z"/>
+            <circle cx="158" cy="50" r="37" stroke="currentColor" stroke-width="26"/>
+            <path fill="currentColor" fill-rule="evenodd" d="M226 0 L266 0 C293.6 0 316 22.4 316 50 C316 77.6 293.6 100 266 100 L226 100 Z M252 26 L264 26 C277.3 26 288 36.7 288 50 C288 63.3 277.3 74 264 74 L252 74 Z"/>
+            <g>
+              <circle cx="386" cy="50" r="48" stroke="currentColor" stroke-width="4" opacity="0.55"/>
+              <circle cx="386" cy="50" r="33" stroke="currentColor" stroke-width="14"/>
+              <circle cx="386" cy="50" r="12" fill="#FFD400"/>
+            </g>
+          </g>
+        </svg>
+        <p>Attention intelligence for companies.<br />We can’t pay attention to everything all the time — MODO shows what your company is actually paying attention to, and what it is missing.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#features">Attention Map</a>
+        <a href="#features">Decision DNA</a>
+        <a href="#features">Blindspot Radar</a>
+        <a href="#features">Economic Context Twin</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#origin">The idea</a>
+        <a href="#how">How it works</a>
+        <a href="#different">Why MODO</a>
+        <a href="#final">Contact</a>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <span>© 2026 MODO. All rights reserved.</span>
+      <span class="mono">ATTENTION IS STRATEGY.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

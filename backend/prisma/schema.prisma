@@ -1,0 +1,216 @@
+// MODO — PostgreSQL schema (Prisma)
+// The MVP runs on an in-memory store (USE_MEMORY_DB=true); this schema is the
+// contract for the real database. Enable pgvector before migrating:
+//   CREATE EXTENSION IF NOT EXISTS vector;
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  sector    String
+  createdAt DateTime @default(now())
+
+  users           User[]
+  meetings        Meeting[]
+  decisions       Decision[]
+  demands         InternalDemand[]
+  documents       StrategicDocument[]
+  topics          AttentionTopic[]
+  signals         ExternalSignal[]
+  insights        Insight[]
+  scores          AttentionScore[]
+  memorySnapshots MemorySnapshot[]
+}
+
+model User {
+  id           String  @id @default(uuid())
+  companyId    String
+  name         String
+  email        String  @unique
+  passwordHash String
+  role         String  @default("analyst") // admin | analyst | viewer
+  company      Company @relation(fields: [companyId], references: [id])
+}
+
+model Meeting {
+  id           String      @id @default(uuid())
+  companyId    String
+  title        String
+  date         DateTime
+  participants String[]
+  company      Company     @relation(fields: [companyId], references: [id])
+  transcript   Transcript?
+  analysis     MeetingAnalysis?
+  decisions    Decision[]
+}
+
+model Transcript {
+  id            String   @id @default(uuid())
+  meetingId     String   @unique
+  content       String
+  language      String   @default("pt-BR")
+  tokenEstimate Int
+  createdAt     DateTime @default(now())
+  meeting       Meeting  @relation(fields: [meetingId], references: [id])
+}
+
+model MeetingAnalysis {
+  id                 String   @id @default(uuid())
+  meetingId          String   @unique
+  mainTopics         String[]
+  decisionsMade      String[]
+  decisionsPending   String[]
+  risks              String[]
+  opportunities      String[]
+  entities           Json     // ExtractedEntity[]
+  externalInfluences String[]
+  tokenEstimate      Int
+  processedBy        String   // rules | llm | hybrid
+  createdAt          DateTime @default(now())
+  meeting            Meeting  @relation(fields: [meetingId], references: [id])
+}
+
+model Decision {
+  id          String    @id @default(uuid())
+  companyId   String
+  meetingId   String?
+  title       String
+  description String
+  status      String    // decided | pending | blocked | abandoned
+  topicIds    String[]
+  decidedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  company     Company   @relation(fields: [companyId], references: [id])
+  meeting     Meeting?  @relation(fields: [meetingId], references: [id])
+}
+
+model InternalDemand {
+  id          String   @id @default(uuid())
+  companyId   String
+  title       String
+  description String
+  area        String
+  urgency     String   // low | medium | high
+  status      String   @default("open")
+  topicIds    String[]
+  createdAt   DateTime @default(now())
+  company     Company  @relation(fields: [companyId], references: [id])
+}
+
+model StrategicDocument {
+  id        String   @id @default(uuid())
+  companyId String
+  title     String
+  type      String   // strategy | okr | report | other
+  content   String
+  topicIds  String[]
+  createdAt DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id])
+}
+
+model AttentionTopic {
+  id                String   @id @default(uuid())
+  companyId         String
+  name              String
+  category          String
+  mentions          Int      @default(0)
+  decisionsLinked   Int      @default(0)
+  lastMentionedAt   DateTime @default(now())
+  declaredPriority  Boolean  @default(false)
+  company           Company  @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, name])
+}
+
+model ExternalSignal {
+  id                 String   @id @default(uuid())
+  companyId          String
+  source             String
+  entityType         String
+  locationLabel      String
+  country            String
+  lat                Float
+  lng                Float
+  topic              String
+  influenceScore     Int
+  influenceLevel     String   // low | medium | high
+  mentionedInMeetings Int     @default(0)
+  relatedDecisionIds String[]
+  createdAt          DateTime @default(now())
+  company            Company  @relation(fields: [companyId], references: [id])
+}
+
+model Insight {
+  id        String   @id @default(uuid())
+  companyId String
+  kind      String   // blindspot | drift | gap | recommendation
+  title     String
+  body      String
+  severity  String   // info | warning | critical
+  createdAt DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id])
+}
+
+model AttentionScore {
+  id                     String   @id @default(uuid())
+  companyId              String
+  period                 String
+  attentionGap           Int
+  decisionAlignment      Int
+  strategicDrift         Int
+  blindspotScore         Int
+  externalInfluenceScore Int
+  computedAt             DateTime @default(now())
+  company                Company  @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, period])
+}
+
+// ---------- RTK / AI layer ----------
+
+// Reusable embeddings (semantic cache + retrieval).
+// vector(768) is a placeholder dimension; swap for Pinecone/Weaviate adapter if preferred.
+model Embedding {
+  id        String                      @id @default(uuid())
+  companyId String
+  scope     String // transcript_chunk | topic | signal | summary
+  refId     String
+  content   String
+  vector    Unsupported("vector(768)")?
+  createdAt DateTime                    @default(now())
+
+  @@index([companyId, scope])
+}
+
+// Incremental per-company memory snapshot (avoids resending full context to LLMs).
+model MemorySnapshot {
+  id        String   @id @default(uuid())
+  companyId String
+  summary   String
+  version   Int
+  createdAt DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, version])
+}
+
+model TokenLedger {
+  id               String   @id @default(uuid())
+  taskType         String
+  route            String // rules | cache | llm
+  tokenEstimateIn  Int
+  tokenEstimateOut Int
+  savedTokens      Int
+  model            String?
+  createdAt        DateTime @default(now())
+}
